@@ -1,0 +1,129 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aviator Style</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b0f1a;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    h1 {
+      color: #ff3b3b;
+    }
+
+    #multiplier {
+      font-size: 70px;
+      margin: 30px;
+      color: #00ffcc;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      width: 150px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .start {
+      background: #28a745;
+      color: white;
+    }
+
+    .cashout {
+      background: #ffc107;
+      color: black;
+    }
+
+    .crash {
+      color: red;
+      font-size: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Aviator 🚀</h1>
+
+  <div id="multiplier">1.00x</div>
+  <div id="status"></div>
+
+  <div class="controls">
+    <input type="number" id="target" placeholder="Auto cashout (e.g 2.5)">
+    <br>
+
+    <button class="start" onclick="startGame()">Start</button>
+    <button class="cashout" onclick="cashOut()">Cash Out</button>
+  </div>
+</div>
+
+<script>
+let interval;
+let multiplier = 1.00;
+let crashed = false;
+let target = 0;
+
+function startGame() {
+  clearInterval(interval);
+  multiplier = 1.00;
+  crashed = false;
+
+  target = parseFloat(document.getElementById("target").value);
+
+  document.getElementById("status").innerText = "";
+
+  // Random crash point
+  let crashPoint = (Math.random() * 5 + 1).toFixed(2);
+
+  interval = setInterval(() => {
+    multiplier += 0.03;
+    document.getElementById("multiplier").innerText = multiplier.toFixed(2) + "x";
+
+    // Auto cashout
+    if (target && multiplier >= target && !crashed) {
+      cashOut();
+    }
+
+    // Crash condition
+    if (multiplier >= crashPoint) {
+      clearInterval(interval);
+      crashed = true;
+      document.getElementById("status").innerHTML = "<span class='crash'>💥 CRASHED!</span>";
+    }
+
+  }, 100);
+}
+
+function cashOut() {
+  if (!crashed) {
+    clearInterval(interval);
+    document.getElementById("status").innerHTML = "💰 Cashed out at " + multiplier.toFixed(2) + "x";
+  }
+}
+</script>
+
+</body>
+</html>
